@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: librarybot
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn bot:app --host 0.0.0.0 --port $PORT"
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ALLOWED_USER_IDS
+        sync: false
+      - key: DB_PATH
+        value: "library.db"
